@@ -125,8 +125,8 @@ engine allows.
 - **Teleport** (GameMaker 8, GameMaker: Studio 1.4 VM) adds code to the player
   object's Step event: a key (T at first) puts the player where the mouse pointer is.
   GameMaker 8 never sees Tab: its window takes it to move the focus, as on Windows.
-- **Game speed**, **Rapid fire** (every engine) and **Jump cancel** (GameMaker 8) are
-  done by the page too, set while the game plays (`tools.mjs`, kept in this browser):
+- **Game speed**, **Rapid fire** and **Jump cancel** (every engine) are done by the
+  page too, set while the game plays (`tools.mjs`, kept in this browser):
   - Game speed: 0.05 to 20 times the game's speed. Real time follows the guest's clock
     at that rate (`host.mjs` `due`), and the sound plays as fast (higher or lower).
   - Rapid fire: keys you choose, held, are pressed every so many frames.
@@ -135,10 +135,7 @@ engine allows.
     go in the frame of the jump (lower than a one-frame jump); Right Shift up goes a set
     number of frames later and cuts the jump a second time. Measured in I wanna be the
     clear, a double jump rises 4.1 px with the second release 1 frame later, 6.0 px at
-    2, 8.9 px at 4, and 10.9 px cut once (a one-frame jump: 16.2 px). GameMaker:
-    Studio reads the keys once a frame: a Shift pressed and let go in one frame is no
-    press to it (in the YoYoYo engine the player does not jump), so there is no such
-    jump there.
+    2, 8.9 px at 4, and 10.9 px cut once (a one-frame jump: 16.2 px).
   The worker presses these keys on the game's frames (`keytools.mjs`), at the first
   message poll of a frame: a game reads the messages that came during a frame at the
   start of the next one, so a key let go later in a frame would land in the same frame

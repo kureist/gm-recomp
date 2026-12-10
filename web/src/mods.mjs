@@ -64,9 +64,8 @@ export const MODS = [
   {
     id: 'JumpCancel',
     name: 'Jump cancel',
-    about: "One key does an I Wanna game's two-Shift jump: the jump and Shift let go in one frame (smaller than a one-frame jump), then the second Shift let go a set number of frames later, which cuts the jump again (the sooner, the lower). The Jump cancel button sets the key and the frames; kept in this browser. GameMaker 8 only: GameMaker: Studio reads the keys once a frame, and a Shift pressed and let go in one frame is no press to it.",
-    // (any GameMaker 8 runner, a packed one too: only its keys are concerned)
-    applies: (e) => gm8(e) || e?.kind === 'gm8',
+    about: "One key does an I Wanna game's two-Shift jump: the jump and Shift let go in one frame (smaller than a one-frame jump), then the second Shift let go a set number of frames later, which cuts the jump again (the sooner, the lower). The Jump cancel button sets the key and the frames; kept in this browser.",
+    applies: (e) => !!e,
     page: true,
     tools: true,
     options: [],
