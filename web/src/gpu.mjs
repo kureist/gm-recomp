@@ -677,7 +677,7 @@ export class D3DGL {
       const gf = this.gf, gu = this.gu, bf = this.bf, bu = this.bu;
       const sw = stride >> 2, dw = diffuse >> 2, sp = specular >> 2, u0 = uv.length > 0 ? uv[0] >> 2 : -1, u1 = uv.length > 1 ? uv[1] >> 2 : -1;
       put = (vi) => {
-        const p = (base >> 2) + vi * sw;
+        const p = (base >>> 2) + vi * sw; // (unsigned: buffers past 2 GB)
         const o = this.count * VW;
         bf[o] = gf[p];
         bf[o + 1] = gf[p + 1];
